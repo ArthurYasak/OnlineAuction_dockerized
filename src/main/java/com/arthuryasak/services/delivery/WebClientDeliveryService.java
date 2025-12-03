@@ -1,16 +1,19 @@
 package com.arthuryasak.services.delivery;
 
 import com.arthuryasak.services.delivery.data.DeliveryRequest;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.web.reactive.function.client.WebClient;
 
 import java.util.List;
 import java.util.UUID;
 
-/**
- * Dummy implementation, replace it in real service
- */
 @Service
-public class DeliveryServiceImpl implements DeliveryService {
+@RequiredArgsConstructor
+public class WebClientDeliveryService implements DeliveryService {
+
+    private final WebClient webClient;
+
 
     @Override
     public List<DeliveryRequest> getAll() {
@@ -22,8 +25,14 @@ public class DeliveryServiceImpl implements DeliveryService {
         return null;
     }
 
-    @Override
-    public void save(DeliveryRequest delivery) {
+
+    public void save(DeliveryRequest request) {
+        webClient.post()
+                .uri("/delivery")
+                .bodyValue(request)
+                .retrieve()
+                .bodyToMono(DeliveryRequest.class)
+                .block();
 
     }
 
