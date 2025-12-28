@@ -111,7 +111,7 @@ public class LotsController {
 
         lotService.add(lotToSave, authUser.getUser());
 
-        return "redirect:user/lots";
+        return "redirect:/user/lots";
     }
 
     @GetMapping("/lots/{id}/edit")

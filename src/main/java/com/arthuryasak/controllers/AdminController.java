@@ -45,7 +45,7 @@ public class AdminController {
         return "admin/allUsers";
     }
 
-    @GetMapping("/user{userId}")
+    @GetMapping("/user/{userId}")
     public String showUser(@PathVariable("userId") int userId, Model model) {
         model.addAttribute("user", userService.findById(userId));
         return "admin/userById";

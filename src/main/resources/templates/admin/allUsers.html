@@ -18,7 +18,7 @@
     <table>
         <tr th:each="user : ${users}">
             <td>
-                <a th:href="@{/admin/user{id}(id=${user.getUserId()})}"
+                <a th:href="@{/admin/user/{id}(id=${user.getUserId()})}"
                    th:text="${user.getUserData().getName()} + ' ' +
             ${user.getUserData().getSurname()} + ' (' +
             ${user.getAuthorizationData().getLogin()} + ')'")>user</a>
