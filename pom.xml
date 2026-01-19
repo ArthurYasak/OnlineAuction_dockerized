@@ -99,6 +99,13 @@
 			<version>2.5.9</version>
 		</dependency>
 
+		<!-- https://mvnrepository.com/artifact/org.springframework.kafka/spring-kafka -->
+		<dependency>
+			<groupId>org.springframework.kafka</groupId>
+			<artifactId>spring-kafka</artifactId>
+<!--			<version>3.0.8</version>-->
+		</dependency>
+
 	</dependencies>
 
 	<build>

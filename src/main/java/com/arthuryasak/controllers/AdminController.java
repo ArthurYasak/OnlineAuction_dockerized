@@ -27,7 +27,7 @@ public class AdminController {
 
     @Autowired
     public AdminController(UserService userService, LotService lotService, BetService betService) {
-        logger.info("\nCreate users controller");
+        logger.info("Creating admin controller");
         this.userService = userService;
         this.lotService = lotService;
         this.betService = betService;

@@ -1,16 +1,18 @@
 package com.arthuryasak.services.delivery;
 
 import com.arthuryasak.services.delivery.data.DeliveryRequest;
+import com.arthuryasak.services.kafka.ProducerService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.UUID;
 
-/**
- * Dummy implementation, replace it in real service
- */
 @Service
-public class DeliveryServiceImpl implements DeliveryService {
+@RequiredArgsConstructor
+public class KafkaProducerDeliveryService implements DeliveryService {
+
+    private final ProducerService producerService;
 
     @Override
     public List<DeliveryRequest> getAll() {
@@ -24,7 +26,7 @@ public class DeliveryServiceImpl implements DeliveryService {
 
     @Override
     public void save(DeliveryRequest delivery) {
-
+        producerService.sendMessage("delivery", delivery);
     }
 
     @Override
